@@ -1,5 +1,16 @@
 #include "../includes/lib3man.h"
 
+#ifdef _WIN32
+  #include <windows.h>
+  #include <bcrypt.h>
+  #pragma comment(lib, "bcrypt.lib")
+
+#elif defined(__APPLE__) || defined(__FreeBSD__) || defined(__OpenBSD__) || defined(__NetBSD__)
+  #include <stdlib.h> // arc4random_buf
+
+#else
+  #include <sys/random.h>
+#endif
 
 u32 u32_entropy_random(void) {
     u32 value = 0;

@@ -19,6 +19,12 @@ typedef int32_t i32;
 typedef int64_t i64;
 typedef float f32;
 typedef double f64;
+#ifdef _WIN32
+    #include <BaseTsd.h>
+    typedef SSIZE_T ssize_t;
+#else
+    #include <unistd.h>
+#endif
 // #define false 0
 // #define true 1
 
@@ -168,17 +174,6 @@ void sb_free(string_buffer *sb); // frees string-buffer (for the heap one not th
 // ###########################################################################################
 
 //############ Utility #######################################################################
-#ifdef _WIN32
-  #include <windows.h>
-  #include <bcrypt.h>
-  #pragma comment(lib, "bcrypt.lib")
-
-#elif defined(__APPLE__) || defined(__FreeBSD__) || defined(__OpenBSD__) || defined(__NetBSD__)
-  #include <stdlib.h> // arc4random_buf
-
-#else
-  #include <sys/random.h>
-#endif
 
 typedef struct{
   u8 * buf;
@@ -212,12 +207,6 @@ void buffer_free(Buffer *buffer);// frees the Buffer's memory and rests it.
 // ###########################################################################################
 
 // ########### C3SV ##########################################################################
-#ifdef _WIN32
-    #include <BaseTsd.h>
-    typedef SSIZE_T ssize_t;
-#else
-    #include <unistd.h>
-#endif
 
 typedef enum { string_ = 1, float64_, int64_, boolean_ } csv_type;
 
@@ -230,7 +219,7 @@ typedef struct {
   ArenaList *gl_arena;
 } CSV;
 
-CSV *create_csv(); // creates an empty csv struct in memory
+CSV *create_csv(void); // creates an empty csv struct in memory
 
 CSV *load_csv(char *file_name);// load with types (only int and float 64bit)
 

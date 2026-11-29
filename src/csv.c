@@ -58,7 +58,7 @@ CSV *load_csv(char *file_name){
 
     if(csv_mem == NULL){
         fprintf(stderr, "Error, Memory Allocation Failed");
-        // csv_free(csv);
+        csv_free(csv);
         return NULL;
     }
     memset(csv_mem, 0, temp_file_size + KiB(2));
