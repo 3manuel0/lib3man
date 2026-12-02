@@ -174,7 +174,7 @@ void buffer_reset(Buffer * buffer){
     buffer->offset = 0;
 }
 
-ssize_t buffer_write_file(Buffer buffer, const char * file_name){
+size_t buffer_write_file(Buffer buffer, const char * file_name){
     assert(buffer.buf != NULL);
     FILE* f = fopen(file_name, "wb");
 

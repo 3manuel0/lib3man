@@ -73,8 +73,16 @@ ArenaList *create_ArenaList(size_t size){
         fprintf(stderr, "Error, ArenaList Creation (AreanaList struct Allocation) Failed\n");
         return NULL;
     }
+
     // adding prev to the creation
     *arenaList = (ArenaList){.arena = create_Arena(size), .prev = NULL, .next = NULL};
+    // if create_Arena() failed we free the memory 
+    if(arenaList->arena.memory == NULL){
+        fprintf(stderr, "Error, ArenaList Creation (AreanaList struct Allocation) Failed At create_Arena\n");
+        free(arenaList);
+        return NULL;
+    }
+
     return arenaList;
 }
 

@@ -595,23 +595,27 @@ string_view csv_column_name(const CSV *csv, size_t column){
     return csv->head[column];
 }
 
-// TODO: TEST THESE STATISTIC FUNCTIONS :
+// TODO: FIX THE 16BYTE (string_view alignment when casted to i64 or f64 it return garbage) :
 // STATISTIC FUNCTIONS 
+
 int64_t csv_column_sum_int(const CSV* csv, size_t col_index){
     assert(col_index < csv->numcols);
     if(csv->types[col_index] == float64_){
-        i64 temp = 0;
-        f64 ** col = (f64**)csv->data;
+        f64 temp = 0;
+        // f64 ** col = (f64**)((string_view**)csv->data);// test this change
         for(size_t i = 0; i < csv->numrows; i++){
-            temp+= col[i][col_index];
+            // temp+= col[i][col_index];
+            temp += *(f64 *)&((string_view **)csv->data)[i][col_index];
+            
         }
         return temp;
     }
     else if(csv->types[col_index] == int64_){
         i64 temp = 0;
-        i64 ** col = (i64**)csv->data;
+        // i64 ** col = (i64**)csv->data;
         for(size_t i = 0; i < csv->numrows; i++){
-            temp+= col[i][col_index];
+            // temp+= col[i][col_index];
+            temp += *(i64 *)&((string_view **)csv->data)[i][col_index];
         }
         return temp;
     }

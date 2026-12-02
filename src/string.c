@@ -217,7 +217,7 @@ bool sv_to_int32(const sv *sv, i32 *out){
 bool sv_to_float64(const sv *sv, f64 *out){
     assert(sv != NULL);
     assert(sv->str != NULL && sv->len > 0);
-
+    if(sv->len == 1 && (*sv->str < '0' || *sv->str < '9')) return false;
     u32 i = 0;
     u8 is_negative = 0;
     f64 temp = 0.0;
@@ -229,7 +229,7 @@ bool sv_to_float64(const sv *sv, f64 *out){
         is_negative = 1;
         i++;
     }
-    if(sv->len <= 1) return false;
+    
     
     for(;i < sv->len; i++){
         if(sv->str[i] < '0' || sv->str[i] > '9')

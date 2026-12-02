@@ -201,7 +201,7 @@ void * buffer_get_next_sz(Buffer * buffer, size_t size);// it uses a cursor like
 
 void buffer_reset(Buffer * buffer);// reset the cursor of the Buffer or the offset.
 
-ssize_t buffer_write_file(Buffer buffer, const char * file_name);// write the entier Buffer into a file
+size_t buffer_write_file(Buffer buffer, const char * file_name);// write the entier Buffer into a file
 
 void buffer_free(Buffer *buffer);// frees the Buffer's memory and rests it.
 // ###########################################################################################
