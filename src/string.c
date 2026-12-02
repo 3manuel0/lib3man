@@ -1,4 +1,5 @@
 #include "../includes/lib3man.h"
+#include <stdbool.h>
 
 // Important replaced wirte with fwrite :
 // 1- for buffering meaning printing is faster
@@ -228,7 +229,8 @@ bool sv_to_float64(const sv *sv, f64 *out){
         is_negative = 1;
         i++;
     }
-
+    if(sv->len <= 1) return false;
+    
     for(;i < sv->len; i++){
         if(sv->str[i] < '0' || sv->str[i] > '9')
             break;

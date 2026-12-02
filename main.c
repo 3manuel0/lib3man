@@ -1,4 +1,5 @@
 #include "includes/lib3man.h"
+#include <stdio.h>
 
 void testing_sv_to_float64();
 void testing_sb();
@@ -13,7 +14,8 @@ int main(){
     // if(buffer_write_file(b, "test.txt") < 0){
     //     printf("file writing failed\n");
     // }
-    // void testing_sv_to_float64();
+    printf("testing_sv_to_float64: \n");
+    testing_sv_to_float64();
     // testing_matrix();
     // test_ArenaList();
     // string_view s = sv_from_lit("foobar");
@@ -29,7 +31,7 @@ int main(){
     // printf("index = %zu %s\n", index, &s.str[index]);
     // index = sv_index_of(s, "G");
     // printf("index = %ld\n", index);
-    testing_csv();
+    // testing_csv();
     return 0;
 }
 
@@ -98,6 +100,9 @@ void testing_sv_to_float64(){
         sv_from_lit("-987"),
         sv_from_lit("000.000100"),
         sv_from_lit(".505"),
+        sv_from_lit("."),
+        sv_from_lit("+"),
+        sv_from_lit("-"),
         sv_from_lit("1.23e-4"),
         sv_from_lit("5.5E+2"),
         sv_from_lit("0.12345678901234567"),
@@ -114,6 +119,10 @@ void testing_sv_to_float64(){
         int s = sv_to_float64(&tests[i], &t);
         if(s)
             printf("the output = %lf\n", t);
+        else{
+            printf("failed at \n");
+            sv_println(tests[i]);
+        }
     }
 }
 
