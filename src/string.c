@@ -247,7 +247,7 @@ bool sv_to_float64(const sv *sv, f64 *out){
     }
 
     if(sv->str[i] == '.') i++;
-    else return false;
+    // else return false;
 
     for(f64 t = 10.0;i < sv->len; i++){
         if(sv->str[i] < '0' || sv->str[i] > '9')
@@ -269,13 +269,16 @@ bool sv_to_float64(const sv *sv, f64 *out){
 
         if(sv->str[i] == '+'){
             neg = 0;
+            i++;
+
         }else if(sv->str[i] == '-'){
             neg = 1;
+            i++;
+
         }else if(sv->str[i] >= '0' && sv->str[i] <= '9'){
             neg = 0;
         }
         else return false;
-        i++;
 
         for( ; i < sv->len; i++){
             if(sv->str[i] < '0' || sv->str[i] > '9') return false;
