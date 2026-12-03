@@ -103,6 +103,9 @@ void testing_sv_to_float64(){
         sv_from_lit("."),
         sv_from_lit("+"),
         sv_from_lit("-"),
+        sv_from_lit("1"),
+        sv_from_lit("1.0e5"),
+        sv_from_lit( "1e5"),
         sv_from_lit("1.23e-4"),
         sv_from_lit("5.5E+2"),
         sv_from_lit("0.12345678901234567"),
@@ -115,12 +118,12 @@ void testing_sv_to_float64(){
     };
 
     f64 t = 0.0;
-    for(int i = 0; i < 13; i++){
+    for(int i = 0; i < 19; i++){
         int s = sv_to_float64(&tests[i], &t);
         if(s)
             printf("the output = %lf\n", t);
         else{
-            printf("failed at \n");
+            printf("failed at : ");
             sv_println(tests[i]);
         }
     }

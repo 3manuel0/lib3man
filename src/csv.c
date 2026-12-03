@@ -627,17 +627,20 @@ f64 csv_column_sum_float(const CSV* csv, size_t col_index){
     assert(col_index < csv->numcols);
     if(csv->types[col_index] == float64_){
         f64 temp = 0.0;
-        f64 ** col = (f64**)csv->data;
+        // f64 ** col = (f64**)csv->data;
         for(size_t i = 0; i < csv->numrows; i++){
-            temp+= col[i][col_index];
+            // temp+= col[i][col_index];
+            temp += *(f64 *)&((string_view **)csv->data)[i][col_index];
+
         }
         return temp;
     }
     else if(csv->types[col_index] == int64_){
-        i64 temp = 0;
-        i64 ** col = (i64**)csv->data;
+        f64 temp = 0;
+        // i64 ** col = (i64**)csv->data;
         for(size_t i = 0; i < csv->numrows; i++){
-            temp+= col[i][col_index];
+            // temp+= col[i][col_index];
+            temp += *(i64 *)&((string_view **)csv->data)[i][col_index];
         }
         return temp;
     }
@@ -652,21 +655,24 @@ f64 csv_column_mean(const CSV* csv, size_t col_index){
 
 f64 csv_column_min(const CSV* csv, size_t col_index){
     if(csv->types[col_index] == float64_){
-        f64 **col = ((f64**)csv->data);
-        f64 min = col[0][col_index];
+        // f64 **col = ((f64**)csv->data);
+        // f64 min = col[0][col_index];
+        f64 min = *(f64 *)&((string_view **)csv->data)[0][col_index];
         for(size_t i = 1; i < csv->numrows; i++){
-            if(min > col[i][col_index]){
-                min = col[i][col_index];
+            f64 curr = *(f64 *)&((string_view **)csv->data)[i][col_index];
+            if(min > curr){
+                min = curr;
             }
         }
         return min;
     }
     else if(csv->types[col_index] == int64_){
-        i64 **col = ((i64**)csv->data);
-        f64 min = (f64)col[0][col_index];
+        // i64 **col = ((i64**)csv->data);
+        f64 min = *(i64 *)&((string_view **)csv->data)[0][col_index];
         for(size_t i = 1; i < csv->numrows; i++){
-            if(min > (f64)col[i][col_index]){
-                min = (f64)col[i][col_index];
+            f64 curr = *(i64 *)&((string_view **)csv->data)[i][col_index];
+            if(min > (f64)curr){
+                min = curr;
             }
         }
         return min;
@@ -677,21 +683,24 @@ f64 csv_column_min(const CSV* csv, size_t col_index){
 
 f64 csv_column_max(const CSV* csv, size_t col_index){
     if(csv->types[col_index] == float64_){
-        f64 **col = ((f64**)csv->data);
-        f64 max = col[0][col_index];
+        // f64 **col = ((f64**)csv->data);
+        // f64 max = col[0][col_index];
+        f64 max = *(f64 *)&((string_view **)csv->data)[0][col_index];
         for(size_t i = 1; i < csv->numrows; i++){
-            if(max < col[i][col_index]){
-                max = col[i][col_index];
+            f64 curr = *(f64 *)&((string_view **)csv->data)[i][col_index];
+            if(max < curr){
+                max = curr;
             }
         }
         return max;
     }
     else if(csv->types[col_index] == int64_){
-        i64 **col = ((i64**)csv->data);
-        f64 max = (f64)col[0][col_index];
+        // i64 **col = ((i64**)csv->data);
+        f64 max = *(i64 *)&((string_view **)csv->data)[0][col_index];
         for(size_t i = 1; i < csv->numrows; i++){
-            if(max < (f64)col[i][col_index]){
-                max = (f64)col[i][col_index];
+            f64 curr = *(i64 *)&((string_view **)csv->data)[i][col_index];
+            if(max < curr){
+                max = curr;
             }
         }
         return max;
