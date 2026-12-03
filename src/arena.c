@@ -18,7 +18,7 @@
 Arena create_Arena(size_t arena_size){
     Arena arena = {0};
     arena.capacity = arena_size;
-    arena.memory = malloc(arena.capacity);
+    arena.memory = calloc(arena.capacity, 1);
     if(arena.memory == NULL){
         fprintf(stderr, "Error, Arena Allocation Failed\n");
         return (Arena){NULL, NULL, 0, 0};
@@ -92,15 +92,18 @@ void *arenaList_Alloc(ArenaList **arenalist, size_t size){
     assert(arenalist != NULL);
     assert(*arenalist != NULL);
     assert(size < GiB(10));
-    if((*arenalist)->arena.capacity >= (*arenalist)->arena.cur_size + size){
-        return arena_Alloc(&(*arenalist)->arena, size);
+
+    size_t aligned_size = ((size + (ALIGNMENT - 1)) & ~(ALIGNMENT - 1));
+
+    if((*arenalist)->arena.capacity >= (*arenalist)->arena.cur_size + aligned_size){
+        return arena_Alloc(&(*arenalist)->arena, aligned_size);
     }
 
     ArenaList * prev = (*arenalist)->prev;
     
     while(prev != NULL){
-        if(prev->arena.capacity >= prev->arena.cur_size + size){
-            return arena_Alloc(&prev->arena, size);
+        if(prev->arena.capacity >= prev->arena.cur_size + aligned_size){
+            return arena_Alloc(&prev->arena, aligned_size);
         }
         prev = prev->prev;
     }
