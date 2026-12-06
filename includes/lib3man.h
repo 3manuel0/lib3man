@@ -206,6 +206,18 @@ void buffer_reset(Buffer * buffer);// reset the cursor of the Buffer or the offs
 size_t buffer_write_file(Buffer buffer, const char * file_name);// write the entier Buffer into a file
 
 void buffer_free(Buffer *buffer);// frees the Buffer's memory and rests it.
+
+f64 min_f64(f64 a, f64 b);
+
+f32 min_f32(f32 a, f32 b);
+
+u64 min_u64(u64 a, u64 b);
+
+u32 min_u32(u32 a, u32 b);
+
+i64 min_i64(i64 a, i64 b);
+
+i32 min_i32(i32 a, i32 b);
 // ###########################################################################################
 
 // ########### C3SV ##########################################################################

@@ -202,3 +202,53 @@ void buffer_free(Buffer *buffer){
     buffer->buf = NULL;
     buffer->size = 0;
 }
+
+f64 min_f64(f64 a, f64 b){
+    if(a < b){
+        return a;
+    }else {
+        return b;
+    }
+}
+
+f32 min_f32(f32 a, f32 b){
+    if(a < b){
+        return a;
+    }else {
+        return b;
+    }
+}
+
+u64 min_u64(u64 a, u64 b){
+    if(a < b){
+        return a;
+    }else {
+        return b;
+    }
+}
+
+u32 min_u32(u32 a, u32 b){
+    if(a < b){
+        return a;
+    }else {
+        return b;
+    }
+}
+
+i64 min_i64(i64 a, i64 b){
+    if(a < b){
+        return a;
+    }else {
+        return b;
+    }
+}
+
+i32 min_i32(i32 a, i32 b){
+    if(a < b){
+        return a;
+    }else {
+        return b;
+    }
+}
+
+

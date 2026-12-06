@@ -157,7 +157,7 @@ void *arenaList_Realloc(ArenaList **arenaList, void *p, size_t oldsz , size_t ne
 // free all the arenas we created
 void arenaList_free(ArenaList * arenaList){
     while (arenaList != NULL) {
-        printf("+++++ arenaList Address  = %p +++++++++++\n", arenaList);
+        // printf("+++++ arenaList Address  = %p +++++++++++\n", arenaList);
         ArenaList * temp = arenaList;
         arenaList = arenaList->prev;
         arena_free(&temp->arena);
