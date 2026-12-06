@@ -1,5 +1,8 @@
 #include "../includes/lib3man.h"
+#include <assert.h>
 #include <stdbool.h>
+#include <stddef.h>
+#include <unistd.h>
 
 // Important replaced wirte with fwrite :
 // 1- for buffering meaning printing is faster
@@ -307,6 +310,19 @@ bool sv_to_float64(const sv *sv, f64 *out){
             *out = temp;
 
         if(is_negative) *out = -*out;
+    }
+    return true;
+}
+
+bool sv_starts_with(string_view sv, const char * str){
+    assert(str != NULL);
+    size_t i = 0;
+    while(str[i]){
+        if(i >= sv.len) 
+            return false;
+        if(str[i] != sv.str[i]) 
+            return false;
+        i++;
     }
     return true;
 }

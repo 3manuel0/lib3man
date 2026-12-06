@@ -119,6 +119,8 @@ bool sv_to_int32(const string_view *sv, i32 *out);// return true (1) if succesfu
 
 bool sv_to_float64(const string_view *sv, f64 *out);// return true (1) if succesful else false (0), out is the pointer to which it writes the parsed number 
 
+bool sv_starts_with(string_view sv, const char * str);
+
 void sv_println(string_view sv); // prints string-view's string with new line(\n) at the end of it
 
 void sv_print(string_view sv); // prints the sdtring-view's string
