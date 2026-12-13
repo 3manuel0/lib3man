@@ -252,3 +252,50 @@ i32 min_i32(i32 a, i32 b){
 }
 
 
+f64 max_f64(f64 a, f64 b){
+    if(a >b){
+        return a;
+    }else {
+        return b;
+    }
+}
+
+f32 max_f32(f32 a, f32 b){
+    if(a > b){
+        return a;
+    }else {
+        return b;
+    }
+}
+
+u64 max_u64(u64 a, u64 b){
+    if(a > b){
+        return a;
+    }else {
+        return b;
+    }
+}
+
+u32 max_u32(u32 a, u32 b){
+    if(a > b){
+        return a;
+    }else {
+        return b;
+    }
+}
+
+i64 max_i64(i64 a, i64 b){
+    if(a > b){
+        return a;
+    }else {
+        return b;
+    }
+}
+
+i32 max_i32(i32 a, i32 b){
+    if(a > b){
+        return a;
+    }else {
+        return b;
+    }
+}
