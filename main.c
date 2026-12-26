@@ -14,8 +14,8 @@ int main(){
     // if(buffer_write_file(b, "test.txt") < 0){
     //     printf("file writing failed\n");
     // }
-    printf("testing_sv_to_float64: \n");
-    testing_sv_to_float64();
+    // printf("testing_sv_to_float64: \n");
+    // testing_sv_to_float64();
     // testing_matrix();
     // test_ArenaList();
     // string_view s = sv_from_lit("foobar");
@@ -32,6 +32,7 @@ int main(){
     // index = sv_index_of(s, "G");
     // printf("index = %ld\n", index);
     // testing_csv();
+    Image a = image_load_pgm("sample.pgm");
     return 0;
 }
 

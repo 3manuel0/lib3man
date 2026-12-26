@@ -121,6 +121,8 @@ bool sv_to_float64(const string_view *sv, f64 *out);// return true (1) if succes
 
 bool sv_starts_with(string_view sv, const char * str);
 
+bool sv_ends_with(string_view sv, const char * str);
+
 void sv_println(string_view sv); // prints string-view's string with new line(\n) at the end of it
 
 void sv_print(string_view sv); // prints the sdtring-view's string
@@ -345,4 +347,16 @@ Vector vector_dot(Vector a, Vector b);
 void vector_free(Vector *vec);// free memory
 
 // ######################################################################################################################
+
+//############ simple images for now ################################################################################################
+typedef struct{
+  u8 * data;
+  u32 width;
+  u32 height;
+  u32 bit_depth;
+} Image;
+
+Image *image_load_pgm(const char * file);
+// ######################################################################################################################
+
 #endif

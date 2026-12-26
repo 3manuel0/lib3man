@@ -4,5 +4,6 @@ pr3intf
 *.o
 *.csv
 *.json
+*.pgm
 BUGS.md
 ideas.md

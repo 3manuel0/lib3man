@@ -1,7 +1,10 @@
 #include "../includes/lib3man.h"
 #include <assert.h>
+#include <limits.h>
 #include <stdbool.h>
 #include <stddef.h>
+#include <stdio.h>
+#include <string.h>
 #include <unistd.h>
 
 // Important replaced wirte with fwrite :
@@ -323,6 +326,28 @@ bool sv_starts_with(string_view sv, const char * str){
         if(str[i] != sv.str[i]) 
             return false;
         i++;
+    }
+    return true;
+}
+
+bool sv_ends_with(string_view sv, const char * str){
+    assert(str != NULL);
+    size_t endlen = strlen(str);
+    // printf("endlen = %zu\n", endlen);
+    if(sv.len < endlen)
+        return false;
+
+    ssize_t i = endlen-1;
+    size_t j = 1;
+    while(i >= 0){
+        // printf("sv.str[sv.len - j] = %c str[i] = %c\n", sv.str[sv.len - j], str[i]);
+        if(sv.str[sv.len - j] != str[i]){
+            return false;
+        }
+        // printf("endlen = %zu\n", i);
+        i--;
+        j++;
+        // printf("endlen-- = %zu\n", i);
     }
     return true;
 }
