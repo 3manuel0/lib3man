@@ -205,6 +205,8 @@ void * buffer_get_next_sz(Buffer * buffer, size_t size);// it uses a cursor like
 
 sv buffer_get_next_sv(Buffer * buffer, size_t len);
 
+sv buffer_get_next_sv_by_char(Buffer * buffer, char ch);
+
 void buffer_move_cursor(Buffer * buffer, size_t size);
 
 void buffer_reset(Buffer * buffer);// reset the cursor of the Buffer or the offset.
