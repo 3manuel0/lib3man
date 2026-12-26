@@ -1,5 +1,4 @@
 #include "../includes/lib3man.h"
-#include <unistd.h>
 
 #if UINTPTR_MAX == 0xFFFFFFFFFFFFFFFFULL
     //alignment for 64bit
