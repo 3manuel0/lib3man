@@ -203,6 +203,10 @@ Buffer buffer_read_file(const char * file);// reads an entier file into a Buffer
 
 void * buffer_get_next_sz(Buffer * buffer, size_t size);// it uses a cursor like into that buffer and moves it by the size, it returns the ptr before that.
 
+sv buffer_get_next_sv(Buffer * buffer, size_t len);
+
+void buffer_move_cursor(Buffer * buffer, size_t size);
+
 void buffer_reset(Buffer * buffer);// reset the cursor of the Buffer or the offset.
 
 size_t buffer_write_file(Buffer buffer, const char * file_name);// write the entier Buffer into a file

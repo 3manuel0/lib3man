@@ -1,4 +1,6 @@
 #include "../includes/lib3man.h"
+#include <stddef.h>
+#include <stdio.h>
 
 #ifdef _WIN32
   #include <windows.h>
@@ -153,7 +155,7 @@ Buffer buffer_read_file(const char *file){
         return (Buffer){NULL, 0, 0};
     }
     buff.offset = 0;
-    printf("%zu\n", buff.size);
+    // printf("%zu\n", buff.size);
     fclose(f);
     return buff;
 }
@@ -168,6 +170,25 @@ void * buffer_get_next_sz(Buffer * buffer, size_t size){
     buffer->offset += size;
 
     return ptr;
+}
+
+sv buffer_get_next_sv(Buffer * buffer, size_t len){
+    assert(buffer->buf != NULL && buffer->size > 0);
+
+    assert(buffer->offset + len <= buffer->size 
+        && "Out of Buffer's range.\n"); // fixed bug we don't read the last byte
+    string_view sv = (string_view) { (char *)buffer->buf + buffer->offset, len};
+    buffer->offset += len;
+    return sv;
+}
+
+void buffer_move_cursor(Buffer * buffer, size_t size){
+    assert(buffer->buf != NULL && buffer->size > 0);
+    if(buffer->offset + size <= buffer->size){
+        buffer->offset += size; 
+    }else{
+        printf("MAX RANGE OF BUFFER REACHED!\n");
+    }
 }
 
 void buffer_reset(Buffer * buffer){

@@ -32,7 +32,7 @@ int main(){
     // index = sv_index_of(s, "G");
     // printf("index = %ld\n", index);
     // testing_csv();
-    Image a = image_load_pgm("sample.pgm");
+    Image *a = image_load_pgm("sample.pgm");
     return 0;
 }
 
