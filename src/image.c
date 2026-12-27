@@ -1,9 +1,13 @@
 #include "../includes/lib3man.h"
+#include <stddef.h>
+#include <stdio.h>
+
+void width_height_from_sv(string_view sv, int *w, int *h);
 
 Image *image_load_pgm(const char * file){
     string_view sv_file = sv_from_cstr(file);
     if(!sv_ends_with(sv_file, ".pgm")){
-        fprintf(stderr, "image doesn't end with `.pgm`\n");
+        fprintf(stderr, "image_load_pgm image doesn't end with `.pgm`\n");
         return NULL;
     }
     // printf("bool %u  sv_file_len %zu\n", sv_ends_with(sv_file, ".pgm"), sv_file.len);
@@ -13,16 +17,36 @@ Image *image_load_pgm(const char * file){
     string_view sv = buffer_get_next_sv_by_char(&b, '\n');
     // sv_println(sv);
     if(!sv_equal(&sv, &sig1) && !sv_equal(&sv, &sig2)){
-        fprintf(stderr, "wrong signiture no (P5 or P2)!\n");
+        fprintf(stderr, "image_load_pgm : wrong signiture no (P5 or P2)!\n");
         return NULL;
     }
     sv_println(sv);
     // buffer_move_cursor(&b, 1);
+    // the "width height"
     sv = buffer_get_next_sv_by_char(&b, '\n');
     sv_println(sv);
+
+    width_height_from_sv(sv, NULL, NULL);
     sv = buffer_get_next_sv_by_char(&b, '\n');
     sv_println(sv);
     // sv = buffer_get_next_sv_by_char(&b, '\n');
     // sv_println(sv);
     return NULL;
+}
+
+void width_height_from_sv(string_view sv, int *w, int *h){
+    int a = 0;
+    for(size_t i = 0; i < sv.len; i++){
+        if(sv.str[i] >= '0' && sv.str[i] <= '9'){
+            printf("sv.str[i]= %c\n", sv.str[i]);
+            a *= 10;
+            a += sv.str[i] - '0';
+            printf("a= %d\n", a);
+        }
+        if(sv.str[i] == ' '){
+            printf("w= %d\n", a);
+            a = 0;
+        }
+    }
+    printf("h= %d\n", a);
 }
