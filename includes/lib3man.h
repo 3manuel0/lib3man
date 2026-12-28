@@ -356,13 +356,14 @@ void vector_free(Vector *vec);// free memory
 
 //############ simple images for now ################################################################################################
 typedef struct{
-  u8 * data;
   u32 width;
   u32 height;
-  u32 bit_depth;
-} Image;
+  u16 maxval;
+  u8 channels;
+  void *data;
+} PnmIamge;
 
-Image *image_load_pgm(const char * file);
+PnmIamge *image_load_pnm(const char * file);
 // ######################################################################################################################
 
 #endif

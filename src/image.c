@@ -4,7 +4,7 @@
 
 void width_height_from_sv(string_view sv, int *w, int *h);
 
-Image *image_load_pgm(const char * file){
+PnmIamge *image_load_pgm(const char * file){
     string_view sv_file = sv_from_cstr(file);
     if(!sv_ends_with(sv_file, ".pgm")){
         fprintf(stderr, "image_load_pgm image doesn't end with `.pgm`\n");
@@ -25,8 +25,9 @@ Image *image_load_pgm(const char * file){
     // the "width height"
     sv = buffer_get_next_sv_by_char(&b, '\n');
     sv_println(sv);
-
-    width_height_from_sv(sv, NULL, NULL);
+    int w,h;
+    width_height_from_sv(sv, &w, &h);
+    printf("w = %d h = %d \n", w, h);
     sv = buffer_get_next_sv_by_char(&b, '\n');
     sv_println(sv);
     // sv = buffer_get_next_sv_by_char(&b, '\n');
@@ -38,15 +39,18 @@ void width_height_from_sv(string_view sv, int *w, int *h){
     int a = 0;
     for(size_t i = 0; i < sv.len; i++){
         if(sv.str[i] >= '0' && sv.str[i] <= '9'){
-            printf("sv.str[i]= %c\n", sv.str[i]);
+            // printf("sv.str[i]= %c\n", sv.str[i]);
             a *= 10;
             a += sv.str[i] - '0';
-            printf("a= %d\n", a);
-        }
-        if(sv.str[i] == ' '){
-            printf("w= %d\n", a);
+            // printf("a= %d\n", a);
+        }else if(sv.str[i] == ' '){
+            // printf("w= %d\n", a);
+            *w = a;
             a = 0;
+        }else{
+            fprintf(stderr, "width and height are not numbers!\n");
         }
     }
+    *h = a;
     printf("h= %d\n", a);
 }
