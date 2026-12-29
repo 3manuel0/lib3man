@@ -1,8 +1,9 @@
 #include "../includes/lib3man.h"
 #include <stddef.h>
 #include <stdio.h>
+#include <stdlib.h>
 
-void width_height_from_sv(string_view sv, int *w, int *h);
+void width_height_from_sv(string_view sv, u32 *w, u32 *h);
 
 PnmIamge *image_load_pgm(const char * file){
     string_view sv_file = sv_from_cstr(file);
@@ -25,9 +26,13 @@ PnmIamge *image_load_pgm(const char * file){
     // the "width height"
     sv = buffer_get_next_sv_by_char(&b, '\n');
     sv_println(sv);
+    PnmIamge *img = malloc(sizeof(PnmIamge));
     int w,h;
-    width_height_from_sv(sv, &w, &h);
+    width_height_from_sv(sv, &img->width, &img->height);
     printf("w = %d h = %d \n", w, h);
+    //assuming 255 for now 
+    img->channels = 1;
+    img->data = b.buf + b.offset;// this temperary stupid idea to fix later
     sv = buffer_get_next_sv_by_char(&b, '\n');
     sv_println(sv);
     // sv = buffer_get_next_sv_by_char(&b, '\n');
@@ -35,7 +40,7 @@ PnmIamge *image_load_pgm(const char * file){
     return NULL;
 }
 
-void width_height_from_sv(string_view sv, int *w, int *h){
+void width_height_from_sv(string_view sv, u32 *w, u32 *h){
     int a = 0;
     for(size_t i = 0; i < sv.len; i++){
         if(sv.str[i] >= '0' && sv.str[i] <= '9'){
